@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>童锦程高情商军师</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3ecdc;--surface:#fbf6ea;--surface2:#ece1c9;--text:#241d12;--dim:#7a6c52;--border:#ddd0b2;--accent:#a87f14;--on-accent:#fffaf0;--seal:#c93325;--radius:14px;--song:"Songti SC","STSong","Noto Serif SC","SimSun",serif;--hei:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#14110d;--surface:#1f1a13;--surface2:#2a2318;--text:#f2ead8;--dim:#a89a7d;--border:#3a3122;--accent:#c9a227;--on-accent:#1a1508;--seal:#e04a38}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--hei);padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+button{font-family:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 30px}
+.hero{display:flex;gap:14px;align-items:flex-start;padding:8px 2px 16px}
+.seal{flex:0 0 auto;width:52px;height:52px;border-radius:10px;background:var(--seal);color:#fff;display:grid;place-items:center;font-family:var(--song);font-size:15px;line-height:1.15;text-align:center;letter-spacing:2px;padding-left:2px}
+h1{font-family:var(--song);font-size:27px;margin:0 0 4px;letter-spacing:1px}
+.sub{color:var(--dim);font-size:13.5px;line-height:1.55;margin:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:0 0 14px}
+.card h2{font-family:var(--song);font-size:19px;margin:0 0 6px}
+.card h3{font-size:15px;margin:14px 0 6px}
+.hint{color:var(--dim);font-size:13px;line-height:1.6;margin:0 0 10px}
+textarea{width:100%;min-height:86px;resize:vertical;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);padding:12px;font-size:16px;font-family:inherit;line-height:1.5}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.label{font-size:13px;color:var(--dim);margin:14px 0 8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.chip:active{transform:scale(.97)}
+.cta{width:100%;margin-top:16px;background:var(--seal);color:#fff;border:0;border-radius:12px;font-size:17px;font-weight:700;padding:14px;letter-spacing:2px}
+.cta:active{opacity:.85}
+.ghost{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 14px;font-size:14px}
+.judge{border-left:4px solid var(--seal)}
+.judge .row{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);font-size:15px;line-height:1.6}
+.judge .row:last-child{border-bottom:0}
+.judge .k{flex:0 0 52px;color:var(--seal);font-weight:700;font-family:var(--song)}
+.grouptitle{display:flex;align-items:center;gap:8px;margin:18px 0 4px;font-family:var(--song);font-size:17px}
+.grouptitle .n{font-size:12px;color:var(--dim);font-family:var(--hei)}
+.reply{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:8px 0}
+.reply p{flex:1;margin:0;font-size:15.5px;line-height:1.55;word-break:break-word}
+.iconbtn{flex:0 0 auto;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:9px;padding:7px 11px;font-size:13px;min-width:44px}
+.iconbtn.faved{color:var(--seal);border-color:var(--seal);font-weight:700}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.count{color:var(--dim);font-size:13px}
+.mind{display:grid;gap:12px}
+@media(min-width:640px){.mind{grid-template-columns:1fr 1fr}.mind .card{margin:0}}
+.mind .line{font-family:var(--song);font-size:16.5px;line-height:1.65;margin:0 0 8px}
+.tag{display:inline-block;font-size:11.5px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:2px 9px;margin-bottom:8px;font-weight:600}
+.tag.src{border-color:var(--seal);color:var(--seal)}
+.tech{padding:12px 0;border-bottom:1px dashed var(--border)}
+.tech:last-child{border-bottom:0}
+.tech .scene{font-weight:700;font-size:15px}
+.tech .script{font-family:var(--song);font-size:16px;margin:6px 0;line-height:1.6}
+.tech .why,.tech .caution{color:var(--dim);font-size:13.5px;line-height:1.65;margin:3px 0}
+input[type=search]{width:100%;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);padding:12px;font-size:16px;font-family:inherit;min-height:46px}
+.fest{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px dashed var(--border)}
+.fest:last-child{border-bottom:0}
+.fest .days{flex:0 0 74px;text-align:center;background:var(--surface2);border-radius:12px;padding:9px 4px}
+.fest .days b{display:block;font-size:23px;font-family:var(--song);color:var(--seal);line-height:1.1}
+.fest .days span{font-size:11.5px;color:var(--dim)}
+.fest h3{margin:0 0 3px;font-size:16px}
+.fest p{margin:0;color:var(--dim);font-size:13.5px;line-height:1.6}
+a{color:var(--accent)}
+.src-link{font-size:13px;word-break:break-all}
+.empty{color:var(--dim);text-align:center;padding:26px 10px;line-height:1.7;font-size:14.5px}
+.foot{color:var(--dim);font-size:12.5px;line-height:1.75;padding:6px 4px 0}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--border);display:flex;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.tabbar button{flex:1;background:none;border:0;color:var(--dim);font-size:13px;padding:9px 2px 8px;min-height:56px;line-height:1.35}
+.tabbar button .ic{display:block;font-size:19px;font-family:var(--song)}
+.tabbar button.on{color:var(--seal);font-weight:700}
+section.page{display:none}section.page.on{display:block}
+#toast{position:fixed;left:50%;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(16px);background:var(--text);color:var(--bg);padding:11px 20px;border-radius:999px;font-size:14.5px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:88vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="seal">深情<br>祖师</div>
+<div>
+<h1>童锦程高情商军师</h1>
+<p class="sub">把她的话发过来，先看判断，再挑回复。短句、口语、有梗、不舔——吸引力大于讨好。</p>
+</div>
+</header>
+
+<section class="page on" id="page-ask">
+<div class="card">
+<h2>她说什么了？</h2>
+<p class="hint">原话粘进来就行，比如「随便」「在忙」「我们不合适」。点下面的例子也能直接试。</p>
+<textarea id="input" placeholder="比如：她回了我一个「嗯」……" maxlength="300"></textarea>
+<div class="label">快捷例子</div>
+<div class="chips" id="examples"></div>
+<div class="label">你们现在什么阶段？</div>
+<div class="chips" id="stages"></div>
+<button class="cta" id="go">出 招</button>
+</div>
+<div id="result"></div>
+</section>
+
+<section class="page" id="page-mind">
+<div class="card"><h2>五大心法</h2><p class="hint">回复是术，心法是道。先把这五条刻进脑子，再谈话术。</p></div>
+<div class="mind" id="mindList"></div>
+</section>
+
+<section class="page" id="page-tech">
+<div class="card">
+<h2>场景技巧库</h2>
+<p class="hint">难回的问题、开场冷场、邀约推进、忽冷忽热、吵架哄人、送礼节日。标注「原话」的有出处，标注「框架推导」的是按心法推的话术，不是任何人的原话。</p>
+<input type="search" id="techSearch" placeholder="搜场景，比如：随便 / 冷场 / 送礼">
+</div>
+<div id="techList"></div>
+</section>
+
+<section class="page" id="page-trends">
+<div class="card"><h2>最新搜罗</h2><p class="hint">技巧与当季吃喝礼物热点，每条都带真实来源链接。来源之外的建议标注「框架推导」，绝不把生成内容冒充童锦程原话。快照日期：2026-12-30。</p></div>
+<div id="trendList"></div>
+</section>
+
+<section class="page" id="page-fest">
+<div class="card"><h2>节日倒计时</h2><p class="hint">按你手机的日期实时算。七夕是农历七月初七，下表已换算成公历日期。提前准备，别临到头了才慌。</p></div>
+<div class="card" id="festList"></div>
+<div class="card"><h2>当季礼物与吃喝</h2><div id="giftList"></div></div>
+</section>
+
+<section class="page" id="page-fav">
+<div class="card"><h2>我的收藏</h2><p class="hint">收藏保存在这台设备的浏览器里，离线也能看。换设备不会同步。</p>
+<div class="toolbar"><span class="count" id="favCount"></span><button class="ghost" id="exportBtn">导出本页 HTML（挂钉钉 H5 用）</button></div></div>
+<div id="favList"></div>
+</section>
+
+<p class="foot">说明：本页回复由前端场景模板库按童锦程公开框架（吸引力&gt;讨好、给台阶、人性不可考验、不确定即不喜欢、真诚）生成，标注「框架推导」；只有标注「原话」的句子出自公开素材，来源见「最新搜罗」。纯前端运行，无需登录，断网可用。</p>
+</div>
+
+<nav class="tabbar" id="tabbar"></nav>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+var STYLES=["真诚直球","幽默撩人","稳重推进","给台阶","降温止损"];
+var STAGES=["刚认识","暧昧拉扯","忽冷忽热","约会推进","热恋日常","吵架冷战"];
+var stageNext={"刚认识":"刚认识阶段别上头，先把人逗笑、把节奏稳住，聊两次再约。","暧昧拉扯":"暧昧期最忌自证清白和连环追问，推拉一下，留点悬念。","忽冷忽热":"她冷你别追，她热你别跪。节奏在自己手里，吸引力才在。","约会推进":"能见面就别在手机上聊干了，给具体时间地点，顺势往线下推。","热恋日常":"热恋期少讲道理多给情绪价值，玩笑里带点宠。","吵架冷战":"先降温再讲理。生气解决不了问题，先给台阶让她能开口。"};
+var SCEN=[
+{id:"suibian",keys:["随便","都行","你定","无所谓","看你"],title:"她说「随便」",signal:"懒得动脑，或者在试探你有没有主意。真随便的人很少。",judge:"她不是没想法，是把决定权交给你。最忌讳反复问「到底吃啥」，问多了魅力清零。",next:"直接定，或者给两个选项让她淘汰一个。定了就别再问行不行。",g:[
+["那我定了啊，火锅。不好吃你打我","行，听我的：烤肉。你负责吃，我负责烤","我就不跟你客气了，选我馋了三天的那家","随便就是让我做主，那我可真做主了","你这随便，我当同意了啊","好，那按我的口味来，你跟着享福就行","定好了，位置发你，你人到就行"],
+["随便？那我选最贵的，反正你随便","你再随便，我就带你去吃食堂了","随便的人最难伺候，我懂，我来当坏人","那吃你上次说难吃的那家，看看进步没","行，闭眼点，点到啥吃啥，刺激不","你随便，我认真，这搭配绝了","那我抛硬币了，正面火锅反面还是火锅"],
+["两个选项你淘汰一个：火锅还是烤肉","我定周六七点那家，你只管准时到","先定大方向，细节我来，你别操心","这次听我的，下次你定，公平吧","我查好了，三家里面挑一家评分最高的","定完我发你，你看看有没有忌口","时间地点我都安排，你带个好胃口来"],
+["你懒得想就别想了，跟着我走","选错了算我的，你不用有负担","你要是真不想吃这个，到了咱再换","我定的要是踩雷，下顿我请贵的赔罪","你只负责说一句想吃辣还是不辣","实在拿不准，咱就吃上次那家，稳妥","你点头就行，剩下的交给我"],
+["那我也不纠结了，就近解决","行吧，随便就随便，简单吃点","那改天你有想吃的了再喊我","好，我自己去吃那家了，馋你一下","随便的话我就先忙了，饭点再说","那先这样，我去定我自己的了","嗯，那我不问了，你想好了告诉我"] ]},
+{id:"zainang",keys:["在忙","忙着","没空聊","开会","加班","有事","等下说","晚点说"],title:"她说「在忙」",signal:"可能真忙，也可能是不想聊的体面说法。关键看她忙完回不回来。",judge:"这时候追问「忙啥呢」最掉价。给空间的人，忙完会被想起来；连环发的人，只会被嫌烦。",next:"一句收尾就撤。看她之后主不主动回来找你，那才是答案。",g:[
+["行，你忙你的，忙完想起我了再说","好，不打扰你了，忙完喊我","那你先忙，我去干我的了","嗯，忙归忙，记得吃饭","行，晚点聊，我先撤了","好，你忙，我等你忙完","那我不刷屏了，你安心忙"],
+["忙成这样，老板给你加鸡腿没","行吧，我先去跟别人聊五毛钱的","你忙你的，我负责想你，分工明确","那我先把想说的话存草稿箱了","忙完记得翻牌子啊，我排队呢","行，我去给手机充电了，它也忙","你忙，我去健身，咱俩都在进步"],
+["你忙完给我发个消息就行，不用急","先忙正事，聊天的事不差这一会儿","等你空了咱再约个时间慢慢聊","忙完早点休息，明天再说也行","我这边先把事情定下来，你忙完看一眼","你先处理，我这边不催","空下来了告诉我，我请你喝杯东西缓缓"],
+["不用回我了，你忙你的","没事，我就是随口一问，你先忙","打扰了啊，你忙完再说","我这不急，你千万别有负担","行，我撤了，你专心点","你忙你的，我这点小事不值当打断你","好，那我先不说了"],
+["嗯，那先这样","行，忙吧","好，知道了","那改天再聊","嗯，我也去忙了","行，你忙，我不打扰了","好，回头再说"] ]},
+{id:"zaijian",keys:["再见","拜拜","走了","不聊了","睡了","先这样吧","回聊"],title:"她说「再见 / 不聊了」",signal:"想结束这一轮对话。可能是累了，也可能是聊干了。",judge:"硬留最没意思。体面放人、留个钩子，下次她才愿意再聊。",next:"一句利落收尾，加一个下次的由头，然后真撤。",g:[
+["行，拜拜。下次聊点有意思的","好，你去忙，改天再聊","拜拜，今天聊得挺开心","行，先这样，回头见","好，那我也撤了，晚安","拜拜，记得欠我一个下文啊","行，改天我请你喝东西再聊"],
+["走得这么干脆，是不是怕我留你","拜拜就拜拜，下次可别想我","行，你走你的，我数三二一开始想你","这么快撤，我还没发挥呢","好吧，放你一马，下次连本带利聊回来","拜拜，梦里别梦到我，怪累的","撤得比我还快，练过啊"],
+["好，你先忙。下次我带个好玩的事来找你","先这样，周末有空咱出来坐坐","行，回头我把那家店发你，你看看","拜拜，明天我再跟你汇报进展","好，改天约个饭，当面聊更带劲","先撤，你空了喊我，我随叫随到这句是假的，得提前","行，下次聊之前先想好开场白，别冷场"],
+["没事，你忙你的，不用陪我聊","好，不耽误你了，拜拜","行，你累了就早点休息","没关系，改天再说也一样","你先去吧，我这边没事","好，那我就不留你了","嗯，拜拜，路上慢点"],
+["嗯，拜拜","行，回聊","好，先这样","拜拜","嗯，知道了","行，改天说","好，撤了"] ]},
+{id:"nihao",keys:["你好","在吗","在不在","hi","hello","哈喽","早上好","早啊"],title:"她说「你好 / 在吗」",signal:"主动开场是好信号，但「在吗」也可能有事找你。",judge:"别回干巴巴的「在，咋了」。接住开场，顺手把话题往有意思的方向带。",next:"回得松弛一点，带个玩笑或分享，别查户口。",g:[
+["在呢，怎么想起我了","你好啊，今天心情不错吧","在的，说吧，什么好事","早啊，昨晚睡得好吗","在呢，刚还想找你来着","你好你好，稀客啊","在，说正事还是闲聊"],
+["在吗不在，我是他本人代聊的","在呢，刚从你脑子里路过","你这「在吗」发得，我心跳都加速了","在的在的，24小时为你待机这句是假的","哟，主动找我，是不是想我了","在呢，你再晚发一分钟我就去忙了","你好，我是今天的限定版，聊完就下线"],
+["在呢。刚路过一家新店，正想发你看看","在，刚健身完。你今天咋样","在呢，周末有啥安排没","刚忙完，正好你来了。吃了吗","在的，今天天气不错，适合出来走走","在呢，我刚看到个好玩的，发你","在，聊两句？正好我也闲着"],
+["在呢，你慢慢说，不急","在的，有事你直说就行","你好，找我啥事，我听着","在，不用客气，直接说","在呢，是不是有事需要帮忙","你好啊，你说，我在听","在的，你发，我回"],
+["在，咋了","嗯，在","你好","在呢，说","哦，在","在，有事？","嗯，说吧"] ]},
+{id:"buheshi",keys:["不合适","算了吧","没感觉","做朋友","别联系","不喜欢你","没可能","分手"],title:"她说「我们不合适」",signal:"明确拒绝。没有坏女人，只有不喜欢你的女人。",judge:"这时候纠缠、小作文、质问，只会把最后一点好感耗光。体面退场是唯一还能保留吸引力的打法。",next:"一句体面收尾，然后真退。把精力收回来提升自己。",g:[
+["行，那我不缠你了。以后想聊天了随时找我","好，我尊重你。祝你以后都顺顺利利的","明白了，谢谢你直说，不耽误你了","行，那咱就到这儿，我不勉强你","好，我知道了。照顾好自己","嗯，不合适就不合适，我不强求","行，我退了。你以后好好的"],
+["行吧，是我没福气，你别有负担","好，那我把喜欢收回去了，存银行吃利息","明白，我这人也不喜欢死缠烂打","行，江湖再见，希望下次见面你能后悔一下","好，我撤了，你可别半夜想起我","嗯，祝你找到更合适的，我也去找我的","行，那我不打扰了，你忙你的"],
+["好，那先做朋友吧，以后有事还能互相帮衬","行，我不追了。偶尔聊两句总可以吧","明白，感情的事勉强不来，我懂","好，那我把节奏放慢，不给你压力","行，我知道了，以后就正常相处","嗯，我尊重你的节奏，不逼你","好，那咱先这样，你想清楚了再说"],
+["没事，你不用有负担，我没事","好，你能直说我反而谢谢你","别有压力，我不会缠着你的","行，我理解，你别觉得对不起我","没关系，缘分这事强求不来","好，我不为难你，你安心","嗯，你说清楚了就好，我心里有数了"],
+["行，知道了","好，拜拜","嗯，那就这样吧","行，不打扰了","好，我撤了","嗯，祝好","行，再见"] ]},
+{id:"lengdan",keys:["嗯","哦","哈哈","呵呵","好吧","知道了","行吧"],title:"她回「嗯 / 哦 / 哈哈」",signal:"敷衍信号。她没想往下聊，或者你刚才的话没接住。",judge:"她回得越短，你越不能追着问。逗一下、点破一下，她要么笑要么解释；连回两次就撤。",next:"玩笑点破一次，没反应就降温收尾，去忙自己的事。",g:[
+["嗯得这么敷衍，是不是手机被猫踩了","你这一个字，我得自己脑补一整段","行，我懂了，你这是不想聊了","你回这么短，我都不知道咋接了","是不是我刚才说错话了，你直说","你这态度，我有点受伤啊","好吧，那我先不打扰你了"],
+["哦完就不管我了？行，我去给别人讲了","光笑不接话，笑点长你身上了是吧","你这「嗯」，嗯出了千军万马的气势","一个字打发我，我收费很便宜的，多聊两句","你再嗯，我就当你答应嫁给我了啊","哈哈是几个意思，笑我还是笑话好笑","你这回复速度和长度，成反比啊"],
+["那先不聊了，我去健身了，回来再跟你汇报","行，你忙你的，空了再说","那我去干活了，你想聊了喊我","好，先这样，我去吃饭了","你先忙，我这边也正好有事","那改天聊，我先撤了","行，我去忙我的了，回头见"],
+["没事，你不想聊就不聊，我不勉强","行，你累了就休息，不用陪我","没关系，你忙你的，我随口一说","好，那我不打扰你了","你要是心情不好，跟我说一声也行","没事，我懂，改天再聊","行，你先忙，我撤了"],
+["嗯","哦，行","好吧","那先这样","行，拜拜","嗯，知道了","好，撤了"] ]},
+{id:"gannma",keys:["在干嘛","干嘛呢","没干嘛","在干吗","忙啥呢","干啥呢"],title:"她问「在干嘛」/ 回「没干嘛」",signal:"她问是在找话题；她回没干嘛，是把球踢回来等你发挥。",judge:"别回「没干嘛，你呢」这种死循环。分享一件具体小事，话题就活了。",next:"给一个有画面的回答，顺手把话题引到她身上或线下。",g:[
+["刚健身完，在想晚上吃啥，你有推荐没","没干嘛，刚还在想你，你就来了","在收拾屋子，累死我了，你呢","刚忙完，正想找个人聊聊，你就出现了","在看一部电影，挺好看的，回头发你","没干嘛，发呆呢。你这一问，我有事干了","刚吃完饭，在散步消食，你在哪呢"],
+["在想你啊，这还用问","没干嘛，手机被我盘出包浆了","在等你这句「在干嘛」，等半天了","刚在想晚上约谁吃饭，你就自投罗网了","没干嘛，闲得数头发呢，你来救我","在干嘛？在想怎么回你显得不刻意","刚被老板骂完，需要你安慰一下"],
+["刚路过上次那家奶茶店，想起你了","在研究周末去哪玩，你有空没","刚订了家餐厅，周六的，你来不来","在看天气，周末不错，适合出来走走","刚买了两张电影票，正愁找谁看","在收拾行李，下周出差，回来给你带东西","刚学会做一道菜，改天做给你尝尝"],
+["没干嘛，你呢，累不累","刚忙完，你找我有事吗，你说","没事干，正好陪你聊聊，你说吧","刚闲下来，你今天咋样","没干嘛，你要是无聊我陪你","刚休息，你慢慢说，不急","没干嘛，你找我，我随时在"],
+["没干嘛","刚忙完","没事，你呢","在休息","没干啥","刚到家","没干嘛，咋了"] ]},
+{id:"shengqi",keys:["生气","你变了","不理你","烦死了","讨厌","滚","别烦我","失望","你根本"],title:"她生气了",signal:"情绪上头，或者积怨爆发。这时候讲道理等于火上浇油。",judge:"生气解决不了问题。先降温、给台阶，让她能开口；等情绪过了再解决事。",next:"先认态度，再问具体，最后给个台阶（吃饭、见面）。别发小作文，别冷战。",g:[
+["我先认个错，错哪了你慢慢说，我听着","刚我说话重了，对不起。你别气坏了","我知道你委屈，你说，我不顶嘴","是我没做好，你给我个机会改","你生气我理解，先消消气，咱慢慢说","别气了，气坏了还是我心疼","我错了，你说咋办，我照办"],
+["你生气的样子，还怪好看的","行行行，我投降，你赢了","你再气，我就去给你买奶茶赎罪了","别气了，再气我就要唱歌哄你了，很难听那种","你这火气，能把我烤熟了，我认错还不行吗","气成这样，说明你在乎我，我先高兴一下再认错","你骂我两句出出气，我扛得住"],
+["哪变了你说具体点，我改能改的，改不了的咱商量","咱先把事说清楚，是我哪做得不对","你先冷静一下，我去给你买点吃的，回来咱聊","等你气消了，咱当面说，手机上说不清","我先去反思，晚上我请你吃饭，边吃边说","你把不满都说出来，我一条一条改","咱别冷战，今晚见一面，把话说开"],
+["你不想说就不说，我陪着你","没事，你发泄出来就好，我不走","你先休息，我不打扰你，气消了喊我","我懂你委屈，你慢慢缓，我在","别一个人憋着，想说了随时找我","你先冷静，我去给你倒杯水","没关系，我等你，不急这一会儿"],
+["行，你先冷静，我不烦你了","好，那我先撤，你气消了再说","嗯，我知道了，先这样","行，我不说了，你休息吧","好，我去忙了，你想聊了喊我","嗯，先这样吧","行，我退一步，你也别气了"] ]},
+{id:"jujue",keys:["没时间","下次吧","再说吧","不想出门","太累了","没空","改天","不去了"],title:"她拒绝邀约",signal:"可能真没空，也可能是委婉拒绝。看她给不给替代时间。",judge:"被拒一次别连环约，也别失落脸。用玩笑把主动权还给她，连拒两次就降温。",next:"体面接住，留个下次的钩子，然后去过自己的生活。",g:[
+["行，那就等你想吃的时候喊我，我随叫随到这句是假的，得提前一天","好，那改天。等你有空了你定时间","没事，下次再约，我不勉强你","行，你先忙你的，咱不差这一顿","好，那我先自己去了，下次带你","明白，你累了就休息，改天再说","行，那等你状态好了咱再约"],
+["拒绝得这么干脆，我心都碎成二维码了","行吧，我去约别人了，你可别后悔","你这「下次」，下次是下辈子吗","好，我记小本本上了，欠我一顿饭","拒绝我可以，拒绝美食你忍心吗","行，我先去替你尝尝，好吃再喊你","你不去，我只能多吃一份了，胖了算你的"],
+["那换个时间？周日下午茶，轻松点","不出门也行，改天我带吃的去找你楼下坐坐","那咱先约下周，你提前把时间空出来","行，那我把店存着，等你有空了第一时间去","那改成散步？不累，还能消食","你定时间地点，我配合你，这总行了吧","那先线上聊，周末再看情况"],
+["没事，你别有负担，我随口一约","好，你休息重要，不用陪我","没关系，你忙你的，我自己安排","行，你累了就早点睡，改天再说","不用勉强，你状态好了再约","没事，我懂，下次再说","好，那我不打扰你休息了"],
+["行，那先这样","好，改天说","嗯，知道了","行，我自己去了","好，那回聊","嗯，先这样吧","行，拜拜"] ]},
+{id:"wanan",keys:["晚安","睡了","困了","先睡","睡觉了"],title:"她说「晚安」",signal:"想结束今天，也可能是礼貌收尾。看她是主动道晚安还是敷衍。",judge:"晚安别回成小作文，也别趁机表白。一句温暖带钩子的，明天才有下文。",next:"利落道晚安，埋个明天的由头，然后真睡。",g:[
+["晚安，明天聊。做个好梦","睡吧，明天我喊你吃早饭","晚安，今天跟你聊天挺开心","好梦，明天见","晚安，早点睡，别熬夜了","睡吧，明天我把好玩的事讲给你听","晚安，梦里见"],
+["晚安，梦里别梦到我，怪累的","睡吧，我去你梦里排队了","晚安，你睡了我再睡，我守夜","困了就睡，我批准了","晚安，明天醒来第一件事想我啊","睡吧，月亮都替我跟你说晚安了","晚安，我数羊去了，数到你就睡"],
+["晚安，明天周六，睡醒咱约个早午饭","睡吧，明天我带你去那家新店","晚安，明天见面聊，手机先放下","好梦，明天我来接你，别迟到","晚安，明天的安排我都想好了，睡醒告诉你","睡吧，养足精神，明天陪我逛街","晚安，明天我给你带早餐"],
+["嗯，晚安，你好好休息","睡吧，不打扰你了","晚安，累了一天了，早点睡","好，你睡吧，我也撤了","晚安，被子盖好，别着凉","嗯，睡吧，明天再说","晚安，我不发了，你安心睡"],
+["晚安","嗯，睡吧","好，晚安","拜拜，晚安","嗯，知道了","晚安，明天说","好，撤了"] ]},
+{id:"xiangni",keys:["想你","想我","梦见你","好想见你","你想我吗"],title:"她说「想你了」",signal:"主动示好，绿灯信号。接住，但别跪舔上头。",judge:"她热你别慌着交底牌。带点调侃接住，再顺势推进见面。",next:"回应情绪 + 给具体见面安排，别只在手机上腻歪。",g:[
+["我也想你了，所以咱啥时候见","想我了就直说，我又不会笑你","我也想你，今天一整天都在想","听你这么说，我这一天都值了","想我的人多了，你排第一个","我也想见你了，这周末安排一下","你想我，我高兴。说吧，想吃啥，我请"],
+["想我了？那我可要收费了，一顿饭起步","你这想我，是想我的人还是想我请客","想我的人能绕地球一圈，你是其中最可爱的","你再这么说，我可要当真了啊","想我了就多想会儿，我不介意","你想我，我想你，咱俩扯平了","哟，主动说想我，是不是有事求我"],
+["那周六见，我去接你，咱吃点好的","想我了就出来见我，今晚我有空","别光想，行动起来，明天我请你看电影","那咱定个时间，我把想念兑现了","周末我去找你，提前跟你说，你准备准备","想见就见，别忍着，我这就订位置","那今晚视频聊会儿，解解馋"],
+["你想我，我陪你聊会儿，不急","没事，想我了就找我，我随时在","你慢慢想，我不跑","想我了就发消息，不用憋着","我在呢，你想说啥都行","没关系，我懂，我也一样","你想我，我高兴，你别有负担"],
+["嗯，我也想你","知道了，早点睡","嗯，想吧","行，明天见","嗯，我在呢","好，知道了","嗯，先这样"] ]},
+{id:"chagang",keys:["和谁","在哪","为什么不回","干嘛去了","跟谁","查岗","不回消息","回这么慢"],title:"她查岗 / 问为什么不回",signal:"在乎你，或者在试探你的态度。慌了就输了。",judge:"别自证清白式汇报，也别冷冰冰。松弛地交代一句，带点玩笑，立住规矩。",next:"简单交代 + 反撩一句，把查岗变成调情。",g:[
+["刚在忙，忙完第一时间回你了","跟朋友吃饭呢，吃完就找你了","刚开会，手机静音了，别多想","在家呢，刚洗完澡，你呢","刚健身完，汗还没干就回你了","跟同事谈事呢，正事，放心","刚睡醒，你这查岗查得挺准时"],
+["查岗啊？那我得表现好点，争取宽大处理","你这语气，像我媳妇儿似的","放心，我这人老实，就是想你想得慢了点","你查吧，我清清白白，就是心里装了个你","回慢了是因为在想怎么回你显得帅","你这么在乎我，我都有点飘了","查岗可以，查完得请我吃饭"],
+["刚忙完，周末我陪你，补偿你","别查了，今晚我请你吃饭，当面汇报","我刚把周末空出来了，专门陪你","等我忙完这阵，带你出去玩两天","你不放心，改天我带你见我朋友","今晚视频聊，让你亲眼看看我在干嘛","我先把事处理完，晚上咱慢慢聊"],
+["没事，你问我就说，不用多想","你担心我，我理解，我没事","别担心，我忙完肯定回你","你慢慢问，我都告诉你","没关系，你查岗我不生气","你安心，我这人你还不了解吗","别多想，我心里有数"],
+["在忙","刚看到","在家","没干嘛","忙完了","知道了","嗯，刚回"] ]}
+];
+function genericScene(text){
+ var t=text.replace(/[。！？!?~～…\s]/g,"").slice(0,14)||"这话";
+ return {title:"通用接法",signal:"没命中典型场景，按通用框架接：先接住情绪，再给话题，最后留钩子。",judge:"她这句「"+t+"」，重点不在字面，在她愿不愿意往下聊。你别查户口、别长篇大论，短句接住，逗一下，球踢回去。",next:"先回一句松弛的，看她接不接。接了就推进，不接就体面收尾，别连环发。",g:[
+ ["你这句「"+t+"」，我得认真想想咋回","行，你说的我都记下了","你这话说的，我有点心动啊","嗯，我懂你的意思了","你直说就行，我听着呢","这话我爱听，多说两句","行，我明白了，你继续"],
+ ["你这「"+t+"」，是夸我还是逗我呢","你再这么说，我可要当真了","哟，这话有水平，跟谁学的","你这句，我能回味一整天","你说话咋这么好听，是不是练过","这话我接不住，你得请我吃饭补偿","你这是在撩我吧，我可记仇了"],
+ ["那咱改天当面聊，手机上说不清","你这话，适合边吃饭边聊，周六有空没","行，那周末出来坐坐，慢慢说","你先忙，空了咱约个时间聊聊","我先把这事记下，回头见面细说","那咱定个时间，我请你喝东西","你这话留着见面说，更有感觉"],
+ ["没事，你慢慢说，我不急","你不用有负担，想说啥说啥","我懂，你别多想，我在呢","没关系，你说你的，我听着","你要是累了就休息，改天再聊","行，我理解你，你安心","没事，我陪你聊会儿"],
+ ["嗯，知道了","行，先这样","好，回聊","嗯，你忙你的","行，改天说","好，拜拜","嗯，撤了"] ]};
+}
+var MIND=[
+["吸引力 > 讨好","没有人会因为你喜欢他而喜欢你，别人只会因为你吸引他而喜欢你。","先问「我有什么值得对方靠近的理由」，而不是「我怎么更努力讨好」。读书、健身、把自己的日子过好。"],
+["给台阶","人不是不想做，而是需要一个能说服自己的理由——你的工作是给他这个理由。","邀约、送礼、化解尴尬，先给对方一个体面的理由，再谈事情本身。"],
+["人性不可考验","坐飞机去找女朋友，千万不要给她惊喜，给她准备时间——不用考验人性。","不突袭、不设局、不拿沉默逼表态。给条件让对方表现好，而不是设陷阱等她失败。"],
+["不确定即不喜欢","如果你不确定她喜欢你，那她就是不喜欢你。","别在模糊信号上继续投入。真喜欢，信号是清楚的；不清楚，就先把精力收回来提升自己。"],
+["真诚是最高级的套路","真诚你不一定会得到爱，但是你不真诚，你一定会失去爱。","话可以有技巧，动机不能假。套路用完要靠真诚兜底，否则走不远。"]];
+var TECH=[
+["难回问题","她回得越短，你越不能追着问。接住、逗一下、给台阶，或者体面收尾。",[
+["她回「嗯」","嗯得这么敷衍，是不是手机被猫踩了","不质问「你怎么这么冷淡」，用玩笑点破敷衍，她要么笑要么解释，球回到她那边。","连回两次「嗯」就别再逗了，降温止损。","框架推导"],
+["她回「哦」","哦完就不管我了？行，我去给别人讲了","假装撤退制造一点失去感，你不是非她不可。","说完真撤，别过五分钟又巴巴地回来。","框架推导"],
+["她回「哈哈」","光笑不接话，笑点长你身上了是吧","「哈哈」是礼貌性捧场，把话题转到她身上才有下文。","她连发哈哈哈加表情包是真被逗乐了，顺势推进。","框架推导"],
+["她说「随便」","那我定两个，你淘汰一个：火锅还是烤肉","「随便」是懒得想。给两个选项，既不逼她动脑，又显得你有主意。","定了就别反复问「行不行」。","框架推导"],
+["她说「在忙」","行，你忙你的，忙完想起我了再说","不追问、不连环发。给空间就是给吸引力。","每次都在忙且从不主动回来，那就是不喜欢。","框架推导"],
+["她问「你为什么喜欢我」","说不上来，反正跟你聊天我不看时间","不列优点清单，给一个具体的真实感受。","别长篇表白，点到为止。","框架推导"],
+["她说「我们不合适」","行，那我不缠你了。以后想聊天了随时找我","体面退场保留最后一点吸引力，纠缠只会耗光好感。","说了就真退，别第二天发小作文。","框架推导"]]],
+["开场与冷场","开场别查户口，冷场别硬撑。分享比提问好，撤退比尬聊强。",[
+["刚加微信开场","刚那家店你排了多久，我看队伍都拐弯了","从共同场景切入，有具体画面，她好接话。","别一上来夸长相、问年龄工作。","框架推导"],
+["聊着聊着冷场了","先不聊了，我去健身了，回来再跟你汇报","主动结束比尬聊强，还展示你在提升自己。","说去就去，别嘴上健身手上秒回。","框架推导"],
+["想重新找她聊","路过上次那家奶茶店，想起你说它难喝，确实难喝","用共同记忆当借口（给台阶），不是「在吗」。","借口用一次就行。","框架推导"],
+["她发了朋友圈","这张拍得行啊，摄影师加鸡腿","评论内容本身而不是只夸人，不油腻。","别每条都秒赞秒评，那是监控。","框架推导"]]],
+["邀约推进","想见就直接说，给她准备时间，也给她台阶。不突袭、不考验人性。",[
+["想约她出来","周六我去试那家新开的烤肉，你要没事一起来，难吃算我的","时间地点理由都具体，还给她「陪你试菜」的台阶。","连拒两次就降温。","框架推导"],
+["她说「再说吧」","行，那就等你想吃的时候喊我，我随叫随到这句是假的，得提前一天","不逼问、不失落脸，用玩笑把主动权还给她。","出现三次以上基本就是拒绝。","框架推导"],
+["想去找她","想见一个人：直接说，给准备时间——不要突袭，不要考验人性。","突袭惊喜本质是考验，对方没准备好关系就裂了。","异地尤其忌讳不告而至。","原话"],
+["约会后送她回家","到家了发个消息，不然我这觉睡不踏实","关心落在具体小事上，还留了下一次聊天的由头。","她没发也别连环催。","框架推导"]]],
+["忽冷忽热","她热你别上头，她冷你别追。节奏在自己手里，吸引力才在。",[
+["她突然热情了","今天怎么这么主动，是不是有事求我","接住热情但不跪舔，带点调侃。","别因为她热一天就交底牌。","框架推导"],
+["她突然冷淡了","（什么都不发，去忙自己的事，隔天正常分享一件小事）","冷淡时追问只会显得你慌。她冷你也稳。","冷淡持续一周且零主动，按不喜欢处理。","框架推导"],
+["判断她喜不喜欢你","如果你不确定她喜欢你，那她就是不喜欢你。","真喜欢你的人，信号不会让你猜来猜去。","看行动不看猜测，别误伤慢热的人。","原话"],
+["她拿你跟别人比","那你去找他聊，我不跟人抢着当备胎","立规矩、不卑微。越退让她越觉得你没底线。","语气平静带笑，别真吵起来。","框架推导"]]],
+["吵架哄人","生气解决不了问题。先降温，再解决事，最后给台阶。",[
+["她生气不说话","我先认个错，错哪了你慢慢说，我听着","先给台阶让她能开口，冷战最怕没人递梯子。","认错是态度不是无底线。","框架推导"],
+["她说「你变了」","哪变了你说具体点，我改能改的，改不了的咱商量","把情绪指控拉回具体问题。","别回「你也变了」。","框架推导"],
+["吵完想和好","刚我说话重了。饭还是要吃的，你挑地方我请","道歉加具体行动加给台阶，比小作文管用。","别用送礼代替道歉。","框架推导"],
+["自己上头想发火时","生气解决不了问题，如果事情已经发生，你生气也没用，生气是无能的表现，我们想的是去想解决的办法。","先把手机放下十分钟，再回消息。","酒后更别发消息。","原话"]]],
+["送礼与节日","钱花在真正的人身上。礼物要对时机、给台阶，别用贵重换好感。",[
+["送礼物怕她不收","路过看到的，觉得适合你，不贵，你别有负担","给台阶：她收下的是顺手的心意，不是人情债。","关系没到那步别送贵重的。","框架推导"],
+["节日要不要送","钱：花在真正的人身上，不花在萍水之交的表演上。","刚认识就节日大出血，是表演不是真诚。","暧昧期小而用心胜过贵而没心。","原话"],
+["她送你东西","这我得收，心意和东西我捡更贵的那个","大方收下加一句俏皮话，也给她成就感。","收了记得回礼或请吃饭。","框架推导"],
+["网红单品怎么用","最近那个排队的冰淇淋，我排到了，你来验收一下值不值","流行单品的价值在话题和参与感，排队是付出，「验收」是台阶。","付出要云淡风轻，别抱怨。","框架推导"]]]];
+var TRENDS=[
+["技巧来源","五大心法与原话出处：童锦程视角 Skill","本页心法、标注「原话」的句子，整理自公开的 tong-jincheng-skill（素材为 9 个一手视频字幕，约 20 万字，调研时间 2026 年 4 月）。其余回复均为按框架推导，不是童锦程原话。","GitHub · hotcoffeeshake/tong-jincheng-skill","https://github.com/hotcoffeeshake/tong-jincheng-skill/blob/main/SKILL.md"],
+["吃喝热点","DQ「邦邦硬」暴风雪：观影搭子顶流","把暴风雪冻得邦邦硬、配干冰保温，抱着能刮两小时，成了看电影的仪式感；DQ 随后在小程序推出「邦邦硬暴风雪系列」和观影套餐。约她看电影时带一杯，话题和参与感都有了——排队冻硬是你的付出，她只管验收。","腾讯新闻 2025-12-03","https://news.qq.com/rain/a/20251203A05W9X00"],
+["吃喝热点","DQ 节庆化打法：情人节、圣诞节是销售高峰","报道提到消费呈现节庆化特征，情人节、圣诞节等节日销售高峰被显著放大，DQ 一年上新约 150 款。节日限定款适合当小礼物：不贵、有时令感、还有话题。","腾讯新闻 2026-01-22","https://news.qq.com/rain/a/20260122A06Y0N00"],
+["节日热点","七夕是农历七月初七，2027 年落在 8 月 8 日","七夕公历日期每年漂移，2027 年为 8 月 8 日（周日）。本页倒计时已按农历换算好 2026–2030 年的七夕日期，提前两周想礼物，别临到头抓瞎。","Wikipedia · Qixi Festival","https://en.wikipedia.org/wiki/Qi_Xi"]];
+var GIFTS=[
+["跨年 / 元旦","热红酒、跨年电影票、DQ 邦邦硬观影套餐。氛围感优先，别送贵重的，送「一起过」的体验。"],
+["情人节 / 520","餐厅提前一周订，花提前三天订。暧昧期小而用心：她提过的小东西、限定甜品，胜过砸钱。"],
+["女生节 / 妇女节","奶茶、甜品、小花束，轻巧不油腻。有女朋友别装不知道，单身的也给妈妈表示一下。"],
+["七夕","讲究心意和仪式感：手工、定制、她随口提过的小东西。提前两周准备，临到头买的都像凑数。"],
+["圣诞节","圣诞市集、热饮、交换小礼物。氛围拉满的日子，适合推进关系，别当众逼表态。"],
+["日常","网红单品的价值在参与感：你排队买到，她来验收。付出云淡风轻，别抱怨排了多久。"]];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastTimer=null;
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},1800)}
+function copyText(text){
+ function done(){toast("已复制，去发吧")}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else{fallback()}
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("复制失败，长按文字手动复制")}document.body.removeChild(ta)}
+}
+var FAV_KEY="tjc_favorites_v1";
+function loadFavs(){try{var v=JSON.parse(localStorage.getItem(FAV_KEY)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+function saveFavs(list){try{localStorage.setItem(FAV_KEY,JSON.stringify(list))}catch(e){}}
+function isFav(text){return loadFavs().indexOf(text)>=0}
+function toggleFav(text,btn){
+ var list=loadFavs(),i=list.indexOf(text);
+ if(i>=0){list.splice(i,1);toast("已取消收藏")}else{list.unshift(text);toast("已收藏")}
+ saveFavs(list);renderFavs();
+ if(btn){btn.classList.toggle("faved",isFav(text));btn.textContent=isFav(text)?"★ 已藏":"☆ 收藏"}
+}
+function replyRow(text){
+ var fav=isFav(text);
+ return '<div class="reply"><p>'+esc(text)+'</p><button class="iconbtn favbtn'+(fav?" faved":"")+'" data-text="'+esc(text)+'">'+(fav?"★ 已藏":"☆ 收藏")+'</button><button class="iconbtn copybtn" data-text="'+esc(text)+'">复制</button></div>';
+}
+function bindRows(root){
+ root.querySelectorAll(".copybtn").forEach(function(b){b.addEventListener("click",function(){copyText(b.getAttribute("data-text"))})});
+ root.querySelectorAll(".favbtn").forEach(function(b){b.addEventListener("click",function(){toggleFav(b.getAttribute("data-text"),b)})});
+}
+var curStage=STAGES[1],curScene=null,shuffleSeed=0;
+function matchScene(text){
+ var low=text.toLowerCase(),best=null,bestScore=0;
+ SCEN.forEach(function(s){var score=0;s.keys.forEach(function(k){if(low.indexOf(k.toLowerCase())>=0)score+=k.length});if(score>bestScore){bestScore=score;best=s}});
+ if(best&&bestScore>0){
+   if(best.id==="lengdan"&&text.replace(/[\s。！？!?~～…]/g,"").length>4&&!/^(嗯+|哦+|哈哈+|呵呵+|好吧|行吧|知道了)$/.test(text.trim()))return genericScene(text);
+   return best;
+ }
+ return genericScene(text);
+}
+function rotated(arr,seed){if(!arr.length)return arr;var n=seed%arr.length;return arr.slice(n).concat(arr.slice(0,n))}
+function renderResult(){
+ if(!curScene)return;
+ var s=curScene,total=0;s.g.forEach(function(g){total+=g.length});
+ var html='<div class="card judge"><h2>军师判断 · '+esc(s.title)+'</h2>'
+ +'<div class="row"><span class="k">信号</span><span>'+esc(s.signal)+'</span></div>'
+ +'<div class="row"><span class="k">判断</span><span>'+esc(s.judge)+'</span></div>'
+ +'<div class="row"><span class="k">下一步</span><span>'+esc(s.next)+' '+esc(stageNext[curStage]||"")+'</span></div></div>'
+ +'<div class="toolbar"><span class="count">共 '+total+' 条 · 按风格分组 · 框架推导，非原话</span><button class="ghost" id="shuffleBtn">换一批顺序</button></div>';
+ s.g.forEach(function(g,i){
+   html+='<div class="grouptitle">'+STYLES[i]+' <span class="n">'+g.length+' 条</span></div>';
+   rotated(g,shuffleSeed+i).forEach(function(r){html+=replyRow(r)});
+ });
+ var box=document.getElementById("result");box.innerHTML=html;bindRows(box);
+ document.getElementById("shuffleBtn").addEventListener("click",function(){shuffleSeed+=3;renderResult();toast("换好了，挑顺眼的")});
+}
+function go(){
+ var text=document.getElementById("input").value.trim();
+ if(!text){toast("先把她的话粘进来");document.getElementById("input").focus();return}
+ curScene=matchScene(text);shuffleSeed=0;renderResult();
+ document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+var EXAMPLES=["随便","在忙","我们不合适","嗯","在干嘛","你变了","下次吧，没时间","晚安","想你了","你为什么不回消息，和谁在一起"];
+var exBox=document.getElementById("examples");
+EXAMPLES.forEach(function(e){var b=document.createElement("button");b.className="chip";b.textContent=e;b.addEventListener("click",function(){document.getElementById("input").value=e;go()});exBox.appendChild(b)});
+var stBox=document.getElementById("stages");
+STAGES.forEach(function(s){var b=document.createElement("button");b.className="chip"+(s===curStage?" on":"");b.textContent=s;b.addEventListener("click",function(){curStage=s;stBox.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c.textContent===s)});if(curScene)renderResult()});stBox.appendChild(b)});
+document.getElementById("go").addEventListener("click",go);
+document.getElementById("input").addEventListener("keydown",function(e){if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))go()});
+document.getElementById("mindList").innerHTML=MIND.map(function(m){return '<div class="card"><span class="tag">心法</span><h2>'+esc(m[0])+'</h2><p class="line">「'+esc(m[1])+'」</p><p class="hint" style="margin:0">'+esc(m[2])+'</p></div>'}).join("");
+function renderTech(q){
+ q=(q||"").trim();
+ var html="";
+ TECH.forEach(function(group){
+   var items=group[2].filter(function(it){return !q||(group[0]+it.join(" ")).indexOf(q)>=0});
+   if(!items.length)return;
+   html+='<div class="card"><h2>'+esc(group[0])+'</h2><p class="hint">'+esc(group[1])+'</p>';
+   items.forEach(function(it){
+     html+='<div class="tech"><span class="tag'+(it[4]==="原话"?" src":"")+'">'+esc(it[4])+'</span><div class="scene">'+esc(it[0])+'</div><p class="script">「'+esc(it[1])+'」</p><p class="why">为什么管用：'+esc(it[2])+'</p><p class="caution">注意：'+esc(it[3])+'</p><button class="iconbtn copybtn" data-text="'+esc(it[1])+'">复制这句</button></div>';
+   });
+   html+="</div>";
+ });
+ var box=document.getElementById("techList");
+ box.innerHTML=html||'<div class="card empty">没搜到这个场景，换个词试试，比如「随便」。</div>';
+ bindRows(box);
+}
+renderTech("");
+document.getElementById("techSearch").addEventListener("input",function(e){renderTech(e.target.value)});
+document.getElementById("trendList").innerHTML=TRENDS.map(function(t){
+ return '<div class="card"><span class="tag src">'+esc(t[0])+'</span><h2>'+esc(t[1])+'</h2><p class="hint">'+esc(t[2])+'</p><p style="margin:0"><span class="count">来源：'+esc(t[3])+'</span><br><a class="src-link" href="'+esc(t[4])+'" target="_blank" rel="noopener">'+esc(t[4])+'</a></p></div>';
+}).join("");
+var QIXI={2026:"2026-08-19",2027:"2027-08-08",2028:"2028-08-26",2029:"2029-08-16",2030:"2030-08-05"};
+var FIXED=[["跨年夜",12,31,"提前约人、订位置。跨年适合推进关系，但别当众逼表态，给台阶。"],["元旦",1,1,"一句走心的祝福加一个小邀约，比群发模板强。"],["情人节",2,14,"餐厅提前一周订，花提前三天订。暧昧期送小而用心的。"],["女生节",3,7,"年轻女生更认这个。奶茶、甜品、小花束，轻巧不油腻。"],["妇女节",3,8,"有女朋友的别装不知道；单身的给妈妈也表示一下。"],["520",5,20,"谐音梗节日，红包别整表演式数字，用心比数字重要。"],["521",5,21,"520 没表示的补救日，一天到位即可，别连着送。"],["圣诞节",12,25,"热红酒、圣诞市集、交换小礼物，适合推进关系。"]];
+function upcoming(){
+ var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),list=[];
+ FIXED.forEach(function(f){
+   [today.getFullYear(),today.getFullYear()+1].forEach(function(y){
+     var d=new Date(y,f[1]-1,f[2]);
+     if(d>=today&&!list.some(function(x){return x.name===f[0]}))list.push({name:f[0],date:d,prep:f[3]});
+   });
+ });
+ Object.keys(QIXI).forEach(function(y){
+   var p=QIXI[y].split("-").map(Number),d=new Date(p[0],p[1]-1,p[2]);
+   if(d>=today&&!list.some(function(x){return x.name==="七夕节"}))list.push({name:"七夕节",date:d,prep:"农历七月初七，中国情人节。提前两周想礼物，心意和仪式感比贵重好使。"});
+ });
+ list.forEach(function(x){x.days=Math.round((x.date-today)/86400000)});
+ return list.sort(function(a,b){return a.days-b.days});
+}
+var WEEK=["周日","周一","周二","周三","周四","周五","周六"];
+document.getElementById("festList").innerHTML=upcoming().map(function(f){
+ var d=f.date;
+ return '<div class="fest"><div class="days"><b>'+(f.days===0?"今天":f.days)+'</b><span>'+(f.days===0?"就是今天":"天后")+'</span></div><div><h3>'+esc(f.name)+' · '+d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 '+WEEK[d.getDay()]+'</h3><p>'+esc(f.prep)+'</p></div></div>';
+}).join("");
+document.getElementById("giftList").innerHTML=GIFTS.map(function(g){return '<h3>'+esc(g[0])+'</h3><p class="hint" style="margin:0">'+esc(g[1])+' <span class="count">（框架推导）</span></p>'}).join("");
+function renderFavs(){
+ var list=loadFavs();
+ document.getElementById("favCount").textContent=list.length?("已收藏 "+list.length+" 条"):"还没有收藏";
+ var box=document.getElementById("favList");
+ box.innerHTML=list.length?list.map(replyRow).join(""):'<div class="card empty">在「出招」里点 ☆ 收藏，<br>好用的回复就会存到这里。</div>';
+ bindRows(box);
+}
+renderFavs();
+document.getElementById("exportBtn").addEventListener("click",function(){
+ var html="<!doctype html>\n"+document.documentElement.outerHTML;
+ var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tong-jincheng-junshi.html";
+ document.body.appendChild(a);a.click();document.body.removeChild(a);
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+ toast("已导出单文件 HTML");
+});
+var TABS=[["ask","招","出招"],["mind","道","心法"],["tech","术","技巧"],["trends","新","搜罗"],["fest","节","节日"],["fav","藏","收藏"]];
+var tabbar=document.getElementById("tabbar");
+TABS.forEach(function(t,i){
+ var b=document.createElement("button");b.className=i===0?"on":"";
+ b.innerHTML='<span class="ic">'+t[1]+'</span>'+t[2];
+ b.addEventListener("click",function(){
+   tabbar.querySelectorAll("button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+   document.querySelectorAll("section.page").forEach(function(p){p.classList.remove("on")});
+   document.getElementById("page-"+t[0]).classList.add("on");
+   if(t[0]==="fav")renderFavs();
+   window.scrollTo({top:0,behavior:"smooth"});
+ });
+ tabbar.appendChild(b);
+});
+</script>
+</body>
+</html>
